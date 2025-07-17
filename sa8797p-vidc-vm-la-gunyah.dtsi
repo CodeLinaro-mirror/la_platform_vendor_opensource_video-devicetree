@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+#include "sa8797p-vidc-vm-la.dtsi"
+
+/* Gunyah-specific changes */
+&msm_vidc {
+	/* HYP-ASSIGN */
+	hyp-assign = <0>;
+};
