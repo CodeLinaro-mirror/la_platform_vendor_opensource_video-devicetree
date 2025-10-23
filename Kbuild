@@ -1,4 +1,5 @@
 ifneq ($(CONFIG_QLI_VIDEO_DEVICETREE), y)
+
 ifeq ($(CONFIG_ARCH_WAIPIO), y)
 dtbo-y += waipio-vidc.dtbo
 endif
