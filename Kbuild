@@ -30,6 +30,10 @@ ifeq ($(CONFIG_ARCH_KERA), y)
 dtbo-y += kera-vidc.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_CHORA), y)
+dtbo-y += chora-vidc.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_NIOBE), y)
 dtbo-y += niobe-vidc.dtbo
 endif
