@@ -89,14 +89,28 @@
 		iommu_region_partition: iommu_region_partition {
 			/* These IOVA regions are unique per context bank */
 			iommu-addresses =
-				<&non_secure_pixel_cb 0x0 0x0 0x0 0x00100000>,
-					<&non_secure_pixel_cb 0x0 0xffc00000 0x0 0x400000>,
-				<&secure_non_pixel_cb 0x0 0x0 0x0 0x01000000>,
-					<&secure_non_pixel_cb 0x0 0x25800000 0x0 0xda800000>,
-				<&non_secure_cb       0x0 0x0 0x0 0x25800000>,
+				/* c2pa_non_pixel_cb: 0x01000000 - 0x0d000000 (200MB) */
+				/*
+				 * <&c2pa_non_pixel_cb   0x0 0x0 0x0 0x01000000>,
+				 *	<&c2pa_non_pixel_cb   0x0 0x0d000000 0x0 0xf3000000>,
+				 */
+				/* secure_non_pixel_cb: 0x0d000000 - 0x32000000 (600MB) */
+				<&secure_non_pixel_cb 0x0 0x0 0x0 0x0d000000>,
+					<&secure_non_pixel_cb 0x0 0x32000000 0x0 0xce000000>,
+				/* non_secure_cb: 0x32000000 - 0xffc00000 (3292MB) */
+				<&non_secure_cb       0x0 0x0 0x0 0x32000000>,
 					<&non_secure_cb       0x0 0xffc00000  0x0 0x400000>,
+				/* video firmware do not access below CBs */
 				<&non_secure_bitstream_cb 0x0 0x0 0x0 0x00100000>,
 					<&non_secure_bitstream_cb 0x0 0xffc00000 0x0 0x400000>,
+				<&non_secure_pixel_cb 0x0 0x0 0x0 0x00100000>,
+					<&non_secure_pixel_cb 0x0 0xffc00000 0x0 0x400000>,
+				/*
+				 * <&c2pa_bitstream_cb 0x0 0x0 0x0 0x00100000>,
+				 *	<&secure_bitstream_cb 0x0 0xffc00000 0x0 0x400000>,
+				 * <&c2pa_pixel_cb     0x0 0x0 0x0 0x00100000>,
+				 *	<&secure_pixel_cb     0x0 0xffc00000 0x0 0x400000>,
+				 */
 				<&secure_bitstream_cb 0x0 0x0 0x0 0x00100000>,
 					<&secure_bitstream_cb 0x0 0xffc00000 0x0 0x400000>,
 				<&secure_pixel_cb     0x0 0x0 0x0 0x00100000>,
@@ -118,6 +132,7 @@
 			compatible = "qcom,vidc,cb-ns";
 			iommus = <&apps_smmu 0x1540 0x0000>,
 				 <&apps_smmu 0x1620 0x0000>;
+			/* iommu range: 0x32000000 - 0xffc00000 (3292MB) */
 			memory-region = <&iommu_region_partition>;
 			qcom,iommu-faults = "non-fatal";
 			qcom,iova-best-fit;
@@ -140,6 +155,7 @@
 			iommus = <&apps_smmu 0x1541 0x0000>,
 					 <&apps_smmu 0x1621 0x0000>;
 			memory-region = <&iommu_region_partition>;
+			/* iommu range: 0x0d000000 - 0x32000000 (600MB) */
 			qcom,iommu-faults = "non-fatal";
 			qcom,iommu-vmid = <0xB>; /* VMID_CP_NON_PIXEL */
 			qcom,iova-best-fit;
@@ -167,6 +183,52 @@
 			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <8>; /* 1 MB */
 			qcom,secure-context-bank;
+		};
+
+		c2pa_non_pixel_cb: c2pa_non_pixel_cb {
+			compatible = "qcom,vidc,cb-c2pa-non-pxl";
+			/*
+			 * proxy CBs should not mention SIDs and iommu address ranges
+			 * in HLOS dtsi file, they will be placed as part TVM file
+			 *
+			 * iommus = <&apps_smmu 0x1549 0x0000>,
+			 *	<&apps_smmu 0x1623 0x0000>;
+			 * iommu range: 0x01000000 - 0x0d000000 (200MB)
+			 * memory-region = <&iommu_region_partition>;
+			 */
+			qcom,secure-context-bank;
+			qti,smmu-proxy-cb-id =
+				<4>;
+		};
+
+		c2pa_pixel_cb: c2pa_pixel_cb {
+			compatible = "qcom,vidc,cb-c2pa-pxl";
+			/*
+			 * proxy CBs should not mention SIDs and iommu address ranges
+			 * in HLOS dtsi file, they will be placed as part TVM file
+			 *
+			 * iommus = <&apps_smmu 0x1549 0x0000>;
+			 * iommu range: 0x00100000 - 0xffc00000
+			 * memory-region = <&iommu_region_partition>;
+			 */
+			qcom,secure-context-bank;
+			qti,smmu-proxy-cb-id =
+				<5>;
+		};
+
+		c2pa_bitstream_cb: c2pa_bitstream_cb {
+			compatible = "qcom,vidc,cb-c2pa-bitstream";
+			/*
+			 * proxy CBs should not mention SIDs and iommu address ranges
+			 * in HLOS dtsi file, they will be placed as part TVM file
+			 *
+			 * iommus = <&apps_smmu 0x1549 0x0000>;
+			 * iommu range: 0x00100000 - 0xffc00000
+			 * memory-region = <&iommu_region_partition>;
+			 */
+			qcom,secure-context-bank;
+			qti,smmu-proxy-cb-id =
+				<6>;
 		};
 	};
 };
