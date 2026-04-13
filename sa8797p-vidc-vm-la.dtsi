@@ -33,7 +33,6 @@
 		non_secure_cb: non_secure_cb {
 			compatible = "qcom,vidc,cb-ns";
 			iommus = <&apps_smmu_1 0x0948 0x0020>;
-			qcom,iommu-dma-addr-pool = <0x92400000 0x1F400000>;
 			memory-region = <&vidc_iommu_region>;
 			qcom,iommu-geometry = <0x92400000 0x1F400000>;
 			qcom,iommu-faults = "non-fatal";
@@ -44,7 +43,6 @@
 		non_secure_bitstream_cb: non_secure_bitstream_cb {
 			compatible = "qcom,vidc,cb-ns-bitstream";
 			iommus = <&apps_smmu_1 0x094C 0x0000>;
-			qcom,iommu-dma-addr-pool = <0x01000000 0xDF000000>;
 			memory-region = <&vidc_iommu_region>;
 			qcom,iommu-geometry = <0x01000000 0xDF000000>;
 			qcom,iommu-faults = "non-fatal";
@@ -56,7 +54,6 @@
 		non_secure_pixel_cb: non_secure_pixel_cb {
 			compatible = "qcom,vidc,cb-ns-pxl";
 			iommus = <&apps_smmu_1 0x094B 0x0000>;
-			qcom,iommu-dma-addr-pool = <0x01000000 0xDF000000>;
 			memory-region = <&vidc_iommu_region>;
 			qcom,iommu-geometry = <0x01000000 0xDF000000>;
 			qcom,iommu-faults = "non-fatal";
