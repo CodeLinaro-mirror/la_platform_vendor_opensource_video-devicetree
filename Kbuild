@@ -78,6 +78,10 @@ ifeq (y, $(filter y, $(CONFIG_ARCH_QTI_VM) $(CONFIG_QTI_QUIN_GVM)))
 dtbo-y += sa8797p-vidc-vm-la.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_BOURTZI), y)
+dtbo-y += bourtzi-vidc.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_SHIKRA), y)
 dtbo-y += shikra-vidc.dtbo
 endif
