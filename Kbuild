@@ -1,4 +1,5 @@
 ifneq ($(CONFIG_QLI_VIDEO_DEVICETREE), y)
+
 ifeq ($(CONFIG_ARCH_WAIPIO), y)
 dtbo-y += waipio-vidc.dtbo
 endif
@@ -76,7 +77,8 @@ dtbo-y += ravelin-vidc.dtbo
 endif
 
 ifeq (y, $(filter y, $(CONFIG_ARCH_QTI_VM) $(CONFIG_QTI_QUIN_GVM)))
-dtbo-y += sa8797p-vidc-vm-la.dtbo
+dtbo-y += sa8797p-vidc-vm-la-sdp8.dtbo
+dtbo-y += sa8797p-vidc-vm-la-gunyah.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_BOURTZI), y)
