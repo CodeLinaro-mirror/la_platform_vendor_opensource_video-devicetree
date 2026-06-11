@@ -114,7 +114,9 @@
 				<&secure_bitstream_cb 0x0 0x0 0x0 0x00100000>,
 					<&secure_bitstream_cb 0x0 0xffc00000 0x0 0x400000>,
 				<&secure_pixel_cb     0x0 0x0 0x0 0x00100000>,
-					<&secure_pixel_cb     0x0 0xffc00000 0x0 0x400000>;
+					<&secure_pixel_cb     0x0 0xffc00000 0x0 0x400000>,
+				<&ai_bitstream_cb     0x0 0x0 0x0 0x00100000>,
+					<&ai_bitstream_cb     0x0 0xffc00000 0x0 0x400000>;
 		};
 
 		non_secure_pixel_cb: non_secure_pixel_cb {
@@ -229,6 +231,17 @@
 			qcom,secure-context-bank;
 			qti,smmu-proxy-cb-id =
 				<6>;
+		};
+
+		ai_bitstream_cb: ai_bitstream_cb {
+			compatible = "qcom,vidc,cb-ai-bitstream";
+			iommus = <&apps_smmu 0x154A 0x0000>;
+			memory-region = <&iommu_region_partition>;
+			qcom,iommu-faults = "non-fatal";
+			qcom,iommu-vmid = <0x61>; /* VMID_AI_BITSTREAM */
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			qcom,secure-context-bank;
 		};
 	};
 };
