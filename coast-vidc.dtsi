@@ -24,13 +24,11 @@
 		/* Clocks */
 		clocks =
 			<&gcc GCC_VIDEO_AXI0_CLK>,
-			<&gcc GCC_VIDEO_AXI1_CLK>,
 			<&videocc VIDEO_CC_MVS0_CLK>,
 			<&videocc VIDEO_CC_MVS0_CLK_SRC>,
 			<&videocc VIDEO_CC_MVS0C_CLK>;
 		clock-names =
 			 "gcc_video_axi0_clk",
-			 "gcc_video_axi1_clk",
 			 "video_cc_mvs0_clk",
 			 "video_cc_mvs0_clk_src",
 			 "video_cc_mvs0c_clk";
@@ -51,29 +49,28 @@
 		/* Clock Resets */
 		resets =
 				<&gcc GCC_VIDEO_AXI0_CLK_ARES>,
-				<&gcc GCC_VIDEO_AXI1_CLK_ARES>,
+				<&videocc VIDEO_CC_XO_CLK_ARES>,
 				<&videocc VIDEO_CC_MVS0C_CLK_ARES>,
 				<&videocc VIDEO_CC_MVS0_CLK_ARES>;
 		reset-names =
 				"video_axi0_reset",
-				"video_axi1_reset",
+				"video_xo_reset",
 				"video_mvs0c_reset",
 				"video_mvs0_reset";
 
 		/* MMUs */
 		iommu_region_partition: iommu_region_partition {
 			/* These IOVA regions are unique per context bank */
-			iommu-addresses =
-				<&non_secure_pixel_cb 0x0 0x0 0x0 0x00100000>,
-					<&non_secure_pixel_cb 0x0 0xffc00000 0x0 0x400000>,
-				<&secure_non_pixel_cb 0x0 0x0 0x0 0x01000000>,
-					<&secure_non_pixel_cb 0x0 0x25800000 0x0 0xda800000>,
-				<&non_secure_cb       0x0 0x0 0x0 0x25800000>,
-					<&non_secure_cb       0x0 0xffc00000  0x0 0x400000>,
-				<&secure_bitstream_cb 0x0 0x0 0x0 0x00100000>,
-					<&secure_bitstream_cb 0x0 0xffc00000 0x0 0x400000>,
-				<&secure_pixel_cb     0x0 0x0 0x0 0x00100000>,
-					<&secure_pixel_cb     0x0 0xffc00000 0x0 0x400000>;
+			iommu-addresses = <&non_secure_pixel_cb 0x0 0x00100000>,
+						<&non_secure_pixel_cb 0xe0000000 0x20000000>,
+				<&non_secure_cb 0x0 0x25800000>,
+					<&non_secure_cb 0xe0000000 0x20000000>,
+				<&secure_non_pixel_cb 0x0 0x01000000>,
+					<&secure_non_pixel_cb 0x25800000 0xda800000>,
+				<&secure_bitstream_cb 0x0 0x00500000>,
+					<&secure_bitstream_cb 0xe0000000 0x20000000>,
+				<&secure_pixel_cb 0x0 0x00500000>,
+					<&secure_pixel_cb 0xe0000000 0x20000000>;
 		};
 
 		non_secure_pixel_cb: non_secure_pixel_cb {
