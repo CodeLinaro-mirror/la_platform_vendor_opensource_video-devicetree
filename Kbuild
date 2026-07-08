@@ -35,6 +35,10 @@ ifeq ($(CONFIG_ARCH_CHORA), y)
 dtbo-y += chora-vidc.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_COAST), y)
+dtbo-y += coast-vidc.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_NIOBE), y)
 dtbo-y += niobe-vidc.dtbo
 endif
