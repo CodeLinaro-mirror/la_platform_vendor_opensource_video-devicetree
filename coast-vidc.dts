@@ -16,6 +16,7 @@
 	model = "Qualcomm Technologies, Inc. coast";
 	compatible = "qcom,coast";
 	qcom,msm-id = <761 0x10000>,
-			<0x10002F9 0x10000>;
+			<0x10002F9 0x10000>,
+			<797 0x10000>, <0x100031D 0x10000>;
 	qcom,board-id = <0 0>;
 };
