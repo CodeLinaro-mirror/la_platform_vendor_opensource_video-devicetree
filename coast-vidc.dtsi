@@ -53,7 +53,7 @@
 				<&videocc VIDEO_CC_MVS0C_CLK_ARES>,
 				<&videocc VIDEO_CC_MVS0_CLK_ARES>;
 		reset-names =
-				"video_axi0_reset",
+				"video_axi_reset",
 				"video_xo_reset",
 				"video_mvs0c_reset",
 				"video_mvs0_reset";
