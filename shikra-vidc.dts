@@ -16,5 +16,6 @@
 	model = "Qualcomm Technologies, Inc. Shikra SoC";
 	compatible = "qcom,shikra";
 	qcom,msm-id = <756 0x10000>, <758 0x10000>, <759 0x10000>;
-	qcom,board-id = <0x20033 0x0>, <0x40033 0x0>, <0 0x500>;
+	qcom,board-id = <0 0x0>, <0 0x1>,		/* 4GB subtype 0 and 1 */
+			<0 0x500>, <0 0x501>;	/* 3GB subtype 0 and 1 */
 };
