@@ -7,14 +7,14 @@
 /plugin/;
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
-#include <dt-bindings/clock/qcom,gcc-kalama.h>
+#include <dt-bindings/clock/qcom,sm8550-gcc.h>
 #include <dt-bindings/interconnect/qcom,kalama.h>
-#include <dt-bindings/clock/qcom,videocc-kalama.h>
+#include <dt-bindings/clock/qcom,sm8550-videocc.h>
 #include "kalama-vidc-v2.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Kalama";
 	compatible = "qcom,kalama";
-	qcom,msm-id = <519 0x20000>, <536 0x20000>;
-	qcom,board-id = <0 0>;
+	qcom,msm-id = <519 0x20000>, <536 0x20000>, <603 0x20000>;
+	qcom,board-id = <0 0>, <0x1011f 2>;
 };
