@@ -82,6 +82,7 @@ endif
 
 ifeq ($(CONFIG_ARCH_SHIKRA), y)
 dtbo-y += shikra-vidc.dtbo
+dtbo-y += shikra_tiny-vidc.dtbo
 endif
 
 always-y    := $(dtb-y) $(dtbo-y)
